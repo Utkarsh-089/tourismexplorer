@@ -1,0 +1,163 @@
+[
+  {
+    "component": "@hyperdart/tourismexplorer",
+    "componentID": 0,
+    "componentPrimaryName": "",
+    "templateID": 0,
+    "entities": [
+      {
+        "word": "NYC",
+        "wgID": 1000,
+        "wgName": "CITIES",
+        "collectionName": "CITIES",
+        "collectionType": "HD_LOCATION",
+        "wgUGC": 0,
+        "templateID": 0,
+        "entityInfo": {
+          "geo": {
+            "tz": "America/New_York",
+            "lat": 40.71427,
+            "city": "New York City",
+            "long": -74.00597,
+            "state": "New York",
+            "country": "United States",
+            "district": null,
+            "stateAbb": "NY",
+            "stateCode": "US.NY",
+            "countryQID": "Q30",
+            "countryCode": "US",
+            "districtCode": ""
+          },
+          "manual": 1,
+          "labelSource": "wiki"
+        },
+        "compInfo": null,
+        "entityType": "LOCATION",
+        "sourceID": "5128581",
+        "IDs": { "wikiQID": "Q60", "TPcityID": 20857, "geonameID": 5128581 },
+        "componentName": "@hyperdart/tourismexplorer",
+        "componentID": 0,
+        "info": { "Type": "cities" },
+        "description": "largest city in the United States",
+        "qualifierReqd": 0,
+        "priority": 3,
+        "isEnabled": 1,
+        "keywordRequired": 0,
+        "primaryText": "",
+        "relevanceScore": 100,
+        "sourceValue": 9454995,
+        "index": 23,
+        "wgInfo": { "Type": "cities" },
+        "primaryID": "5128581"
+      }
+    ],
+    "query": "Tourist attractions in NYC",
+    "componentEnabled": true,
+    "keyword": [{ "word": "tourist attractions", "description": "" }],
+    "compInfo": null,
+    "queryTerm": "tourist attractions in nyc",
+    "disambiguationType": 3,
+    "userLocation": {
+      "position": {
+        "coords": { "latitude": 26.4631, "longitude": 80.3479 },
+        "city": "Kanpur",
+        "country": "India",
+        "countryCode": "IN",
+        "place": "Uttar Pradesh",
+        "timezone": ["Asia/Kolkata"]
+      },
+      "source": "ip",
+      "time": 1787225927054
+    },
+    "ugc": false,
+    "time": "2026-08-21T11:11:30.364Z",
+    "qualifierReqd": false,
+    "genericQuery": "tourist attractions in HD_LOCATION__CITIES",
+    "unambiguous": true,
+    "unresolvedQuery": "",
+    "queryRegex": "tourist\\s+attractions?\\s+(in|near)\\s+HD_LOCATION__([^\\s]+)(__\\w+)?.*",
+    "explain": { "tC": 26, "uC": 0, "tW": 4, "uW": 0, "pR": 100 },
+    "wgUGC": false,
+    "quickView": 3,
+    "suggestedPlace": "sidebar",
+    "_processedQuery": "tourist attractions in nyc",
+    "_disambiguationType": 3,
+    "componentType": "internal"
+  },
+  {
+    "component": "@hyperdart/tourismexplorer",
+    "componentPrimaryName": "",
+    "templateID": 0,
+    "entities": [
+      {
+        "word": "Kyoto",
+        "wgName": "CITIES",
+        "collectionName": "CITIES",
+        "collectionType": "HD_LOCATION",
+        "entityType": "LOCATION",
+        "entityInfo": {
+          "geo": {
+            "tz": "Asia/Tokyo",
+            "lat": 35.02107,
+            "city": "Kyoto",
+            "long": 135.75385,
+            "state": "Kyoto",
+            "country": "Japan",
+            "countryCode": "JP"
+          }
+        },
+        "componentName": "@hyperdart/tourismexplorer",
+        "description": "city in the Kansai region of Japan",
+        "relevanceScore": 100,
+        "primaryID": "1857910"
+      }
+    ],
+    "query": "Places to visit in Kyoto",
+    "componentEnabled": true,
+    "keyword": [{ "word": "places to visit", "description": "" }],
+    "queryTerm": "places to visit in kyoto",
+    "genericQuery": "places to visit in HD_LOCATION__CITIES",
+    "queryRegex": "places\\s+to\\s+visit\\s+(in|near)\\s+HD_LOCATION__([^\\s]+)(__\\w+)?.*",
+    "quickView": 3,
+    "unambiguous": true,
+    "componentType": "internal"
+  },
+  {
+    "component": "@hyperdart/tourismexplorer",
+    "componentPrimaryName": "",
+    "templateID": 0,
+    "entities": [
+      {
+        "word": "Rome",
+        "wgName": "CITIES",
+        "collectionName": "CITIES",
+        "collectionType": "HD_LOCATION",
+        "entityType": "LOCATION",
+        "entityInfo": {
+          "geo": {
+            "tz": "Europe/Rome",
+            "lat": 41.89474,
+            "city": "Rome",
+            "long": 12.4839,
+            "state": "Lazio",
+            "country": "Italy",
+            "countryCode": "IT"
+          }
+        },
+        "componentName": "@hyperdart/tourismexplorer",
+        "description": "capital of Italy",
+        "relevanceScore": 100,
+        "primaryID": "3169070"
+      }
+    ],
+    "query": "Landmarks in Rome",
+    "componentEnabled": true,
+    "keyword": [{ "word": "landmarks", "description": "" }],
+    "queryTerm": "landmarks in rome",
+    "genericQuery": "landmarks in HD_LOCATION__CITIES",
+    "queryRegex": "landmarks\\s+(in|near)\\s+HD_LOCATION__([^\\s]+)(__\\w+)?.*",
+    "quickView": 2,
+    "unambiguous": true,
+    "componentType": "internal"
+  }
+]

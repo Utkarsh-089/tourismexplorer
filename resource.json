@@ -1,0 +1,100 @@
+{
+  "title": "Tourism Explorer",
+  "description": "Tourist attractions, landmarks and points of interest around a city - sights and attractions only, never restaurants or lodging. Backed by the Geoapify Places API.",
+  "componentScope": {
+    "supportedIntents": [
+      {
+        "intent": "attraction-search",
+        "description": "Broad tourism queries for a city: what to see, what to do, which sights are worth visiting. Supports an optional attraction category and an optional radius around the city centre.",
+        "example": [
+          "Tourist attractions in NYC",
+          "Things to do in Paris",
+          "Places to visit in Kyoto",
+          "Points of interest in London"
+        ]
+      },
+      {
+        "intent": "category-attraction-search",
+        "description": "Tourism queries that name a specific kind of attraction - museums, landmarks and monuments, historic sites, temples and churches, viewpoints, parks and gardens, art and culture venues, or family attractions - in a city.",
+        "example": [
+          "Museums in Paris",
+          "Landmarks in Rome",
+          "Historic sites in Athens",
+          "Temples in Kyoto",
+          "Viewpoints in Cape Town"
+        ]
+      },
+      {
+        "intent": "nearby-attraction-search",
+        "description": "Tourism queries anchored to the user's own location rather than a named city.",
+        "example": ["Things to do near me", "Sights near my location"]
+      }
+    ]
+  },
+  "schema": {
+    "$defs": {
+      "attractionCategory": {
+        "type": "string",
+        "description": "Kind of tourism place requested by the user.",
+        "enum": [
+          "sights",
+          "museums",
+          "monuments",
+          "historic",
+          "religious",
+          "viewpoints",
+          "parks",
+          "art",
+          "family"
+        ]
+      },
+      "attributes": {
+        "type": "string",
+        "description": "Attraction attribute the user asks about or filters on.",
+        "enum": ["name", "category", "coordinates", "description", "address", "city"]
+      },
+      "radiusRange": {
+        "type": "object",
+        "description": "Search radius in metres around the resolved city centre. Defaults to 5000.",
+        "properties": {
+          "min": { "type": "number" },
+          "max": { "type": "number" }
+        }
+      }
+    },
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": ["list", "query"],
+        "description": "'list' for browsing attractions in a city (the normal case); 'query' for a factual question about one named attraction."
+      },
+      "filters": {
+        "type": "object",
+        "description": "Filtering criteria extracted from the user query. All optional.",
+        "properties": {
+          "city": { "type": "string", "description": "City the attractions should be near, e.g. 'Kyoto'." },
+          "country": { "type": "string", "description": "Country, when the query names one." },
+          "category": { "$ref": "#/$defs/attractionCategory" },
+          "attraction": { "type": "string", "description": "A specific named attraction, e.g. 'Eiffel Tower'." },
+          "radius": { "$ref": "#/$defs/radiusRange" }
+        }
+      },
+      "features": {
+        "type": "array",
+        "description": "Attraction attributes the user wants back.",
+        "items": { "$ref": "#/$defs/attributes" }
+      },
+      "entities": {
+        "type": "object",
+        "description": "Entity collections this component needs resolved.",
+        "properties": {
+          "CITIES": { "type": "string", "description": "Resolved city entity; supplies latitude and longitude." },
+          "COUNTRIES": { "type": "string", "description": "Resolved country entity, when the query names a country." },
+          "USER_LOCATION": { "type": "string", "description": "The user's own location, for 'near me' queries." }
+        }
+      }
+    },
+    "required": ["type", "filters", "features"]
+  }
+}
